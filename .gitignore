@@ -1,0 +1,11 @@
+# Nix build symlinks
+/result
+/result-*
+
+# Vim swaps
+*.swp
+*.swo
+*~
+
+# Local backups
+*.bak

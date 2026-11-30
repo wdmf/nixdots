@@ -9,3 +9,6 @@
 
 # Local backups
 *.bak
+
+# Self-explanatory
+TODO.md

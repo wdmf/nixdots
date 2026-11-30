@@ -55,5 +55,8 @@
 
         # Who doesn't make typos?
         vmi = "vim";
+
+        # Markdown viewer
+        mdview = "inlyne view -t dark";
     };
 }

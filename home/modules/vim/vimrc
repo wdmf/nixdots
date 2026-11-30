@@ -1,35 +1,75 @@
-" THIS DISABLES NIX VIM TAB DEFAULTS FROM NIXVIM PLUGIN
-let g:nix_recommended_style = 0
+" ========================================================
+" MY EPIC VIMRC!
+" ========================================================
+"
+" Command/function definitions ending with '!'s
+" are that way for idempotency/overwriting.
+" This is mostly useful if ever vimrc is sourced manually.
+" ex: command! autocmd! function!
+"
+" ========================================================
 
-filetype plugin indent on
-set laststatus=1
-set softtabstop=4
+" ================
+" GENERAL SETTINGS
+" ================
+
+" Disables nix vim tab defaults from nixvim plugin
+let g:nix_recommended_style = 0
 set shiftwidth=4
+set softtabstop=4
+set expandtab
 set tabstop=4
+
+" Enable filetype-based language detection
+" as well as language-specific settings & indentation
+filetype plugin indent on
+
+" Status bar -- probably will be changed
+set laststatus=1
+
+" Contextual autoindent when starting new lines
 set smartindent
+
+" # of lines before starting to scroll
+set scrolloff=7
+
+" Self-explanatory
 set noswapfile
 set number
-set relativenumber
-set expandtab
-set scrolloff=7
+set norelativenumber
 syntax on
 
-" Highlight whitespace in red
+" =======================
+" WHITESPACE HIGHLIGHTING
+" =======================
+
 highlight TrailingWhitespace ctermbg=red guibg=red
-match TrailingWhitespace /\s\+$/
 
-" Custom command definitions
-command! RemoveTrailingWhitespace %s/\s\+$//e
+" Always highlight trailing whitespace, other than
+" behind the cursor when typing.
+augroup HLTrailingWhitespace
+    " Resets autocmd for this group for idempotency.
+    autocmd!
+    " Match all trailing whitespace.
+    autocmd SourcePost,WinEnter,InsertLeave * match TrailingWhitespace /\s\+$/
+    " Match trailing whitespace unless behind cursor.
+    autocmd InsertEnter * match TrailingWhitespace /\s\+\%#\@<!$/
+augroup END
 
-" The following 2 sections are for allowing custom
+" ==========================
+" CUSTOM COMMAND DEFINITIONS
+" ==========================
+
+" The following function is for allowing custom
 " user-defined command definitons to be lowercase.
 
 " Check whether in normal Ex cmdline
 " & if whole line matches desired abbreviation.
 " Expand if true, otherwise, return as string.
 " 'a:' precedes a called argument variable.
+" '#' forces case-sensitive matching, regardless of global setting.
 " TAKES desired abbreviation and command to be run.
-function! ExpandCommand(abbr, cmd)
+function! CustomLowerCase(abbr, cmd)
     if getcmdtype() == ':' && getcmdline() ==# a:abbr
         return a:cmd
     else
@@ -37,5 +77,6 @@ function! ExpandCommand(abbr, cmd)
     endif
 endfunction
 
-" Custom lowercase commands
-cnoreabbrev <expr> rw ExpandCommand('rw', 'RemoveTrailingWhitespace')
+" gsub space/tab at end of line with nothing, suppressing errors.
+command! RemoveTrailingWhitespace %s/\s\+$//e
+cnoreabbrev <expr> rw CustomLowerCase('rw', 'RemoveTrailingWhitespace')

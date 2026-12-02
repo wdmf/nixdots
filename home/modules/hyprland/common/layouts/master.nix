@@ -24,7 +24,7 @@ in
         config.master = {
             mfact = 0.50;
             orientation = "left";
-            new_status = "slave";
+            new_status = "master";
         };
         bind = [
         ];

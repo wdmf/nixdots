@@ -20,8 +20,6 @@
         eza
         p7zip
         traceroute
-        inlyne # Probably move out of common later
-               # Related bash alias!!!
 
         # Fonts
         nerd-fonts.jetbrains-mono

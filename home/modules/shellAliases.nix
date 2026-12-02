@@ -1,5 +1,4 @@
-{ ... }:
-{
+{ ... }: {
     programs.bash.shellAliases = {
         # The following section is a little much, but I'm keeping
         # it in both for reference, and to show (myself, I guess?)
@@ -55,8 +54,5 @@
 
         # Who doesn't make typos?
         vmi = "vim";
-
-        # Markdown viewer
-        mdview = "inlyne view -t dark";
     };
 }

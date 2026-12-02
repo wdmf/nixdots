@@ -21,8 +21,8 @@ let
 in
 
 {
-    wayland.windowManager.hyprland.settings = {
-        config.scrolling = {
+    wayland.windowManager.hyprland.settings.config = {
+        scrolling = {
             column_width = 0.5;
             direction = "right";
             focus_fit_method = 1;
@@ -31,7 +31,7 @@ in
         bind = [
             # Scroll layout
             (bind "SUPER + CTRL + H" "move -col")
-            (bind "SUPER + CTRL + L" "move -col")
+            (bind "SUPER + CTRL + L" "move +col")
 
             # Move windows in & out of columns
             (bind "SUPER + CTRL + J" "consume")

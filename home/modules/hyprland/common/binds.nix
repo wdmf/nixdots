@@ -11,6 +11,7 @@ let
     };
     bind = key: action: bindWith key action null;
 
+    # Sets keybinds for focusing/moving to workspaces 1 - 9
     workspaceBinds = lib.concatMap (ws: [
         (bind "SUPER + ${toString ws}"
             ''hl.dsp.focus({workspace = "${toString ws}"})'')
@@ -35,10 +36,10 @@ in
     (bind "SUPER + L" ''hl.dsp.focus({direction = "right"})'')
 
     # Move
-    (bind "SUPER + SHIFT + H" ''hl.dsp.window.move({direction = "left"})'')
-    (bind "SUPER + SHIFT + J" ''hl.dsp.window.move({direction = "down"})'')
-    (bind "SUPER + SHIFT + K" ''hl.dsp.window.move({direction = "up"})'')
-    (bind "SUPER + SHIFT + L" ''hl.dsp.window.move({direction = "right"})'')
+#    (bind "SUPER + SHIFT + H" ''hl.dsp.window.move({direction = "left"})'')
+#    (bind "SUPER + SHIFT + J" ''hl.dsp.window.move({direction = "down"})'')
+#    (bind "SUPER + SHIFT + K" ''hl.dsp.window.move({direction = "up"})'')
+#    (bind "SUPER + SHIFT + L" ''hl.dsp.window.move({direction = "right"})'')
 
     # Drag window
     (bindWith "SUPER + mouse:272" "hl.dsp.window.drag()" {mouse = true;})

@@ -20,9 +20,5 @@ in
             (bind "XF86MonBrightnessDown"
             ''hl.dsp.exec_cmd("brightnessctl set 10%-")'')
         ];
-
-        config = {
-            input.touchpad.natural_scroll = true;
-        };
     };
 }

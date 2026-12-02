@@ -5,7 +5,7 @@
         ../../modules/common.nix
 
         #########################
-        ### Installed modules ###
+        ### INSTALLED MODULES ###
         #########################
 
         ../../modules/jdk/25.nix

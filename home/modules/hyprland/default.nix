@@ -1,5 +1,10 @@
 { lib, nixosConfig, pkgs, ... }:
 
+# This config file is only ever enabled if:
+# Host system config has programs.hyprland.enable = true; set.
+# Home system config should then check whether above is true,
+# and import this file.
+
 {
     imports = [
         ./common/prettiness.nix
@@ -8,7 +13,7 @@
         ./common/wallpaper.nix
         ./common/windowrules.nix
         ./common/workspaces.nix
-        ./common/layouts
+        ./layouts
     ] ++ lib.optionals nixosConfig.isLaptop [
         ./laptopDefault.nix
     ];
@@ -18,8 +23,12 @@
     wayland.windowManager.hyprland = {
         enable = true;
         configType = "lua";
+
+        # Set to null in order to use NixOS system-defined package
         package = null;
         portalPackage = null;
+
+        # Disable splashtext & default wallpapers
         settings.config.misc.disable_hyprland_logo = true;
         settings.config.misc.disable_splash_rendering = true;
     };

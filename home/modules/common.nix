@@ -6,7 +6,6 @@
         ./vim
         ./alacritty.nix
         ./bash
-        ./shellAliases.nix
         ./cursor.nix
         ./readline.nix
     ] ++ lib.optionals nixosConfig.isLaptop [

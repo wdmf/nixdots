@@ -16,7 +16,6 @@
     home.packages = with pkgs; [
         wget
         firefox
-        fastfetch
         eza
         p7zip
         traceroute

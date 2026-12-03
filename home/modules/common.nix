@@ -5,7 +5,7 @@
         ./git.nix
         ./vim
         ./alacritty.nix
-        ./bash.nix
+        ./bash
         ./shellAliases.nix
         ./cursor.nix
         ./readline.nix

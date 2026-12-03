@@ -9,7 +9,6 @@
         #########################
 
         ../../modules/jdk/25.nix
-        ../../modules/netUtils.nix
         ../../modules/fastfetch.nix
 
         # Only applies hyprland config if enabled in host config

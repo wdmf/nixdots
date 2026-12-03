@@ -10,7 +10,7 @@
     wayland.windowManager.hyprland.settings.device = [
         {
             name = "pixa3854:00-093a:0274-touchpad";
-            sensitivity = -0.10;
+            sensitivity = -0.05;
         }
     ];
 }

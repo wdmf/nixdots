@@ -51,6 +51,7 @@
         sudo = "sudo ";
 
         grep = "grep --color=auto";
+        nsp = "nix-shell -p";
 
         # Who doesn't make typos?
         vmi = "vim";

@@ -28,21 +28,24 @@
         # Perhaps one day I'll have a revelation and
         # change my mind.
 
+        # The "--no-quotes" argument prevents quotes from being
+        # drawn around names containing spaces.
+
         # List/list all, truncating symlinks to "filename@",
         # indicating mountpoints, and indicating time based
         # on last metadata change.
-        ls = "eza -lXMF --group-directories-first --changed";
-        la = "eza -lAXMF --group-directories-first --changed";
+        ls = "eza -lXMF --group-directories-first --changed --no-quotes";
+        la = "eza -lAXMF --group-directories-first --changed --no-quotes";
         # List all, expanding symlinks.
-        ll = "eza -lAMF --group-directories-first --changed";
+        ll = "eza -lAMF --group-directories-first --changed --no-quotes";
 
         # Tree/tree all, truncating symlinks to "filename@",
         # indicating mountpoints, going 3 levels deep.
-        tree = "eza -TXMF --level=3 --group-directories-first";
-        trall = "eza -TAXMF --level=3 --group-directories-first";
+        tree = "eza -TXMF --level=3 --group-directories-first --no-quotes";
+        trall = "eza -TAXMF --level=3 --group-directories-first --no-quotes";
         # Same but no depth limit.
-        treep = "eza -TXMF --group-directories-first";
-        trallp = "eza -TAXMF --group-directories-first";
+        treep = "eza -TXMF --group-directories-first --no-quotes";
+        trallp = "eza -TAXMF --group-directories-first --no-quotes";
 
         # This alias is so that sudo properly reads from bashrc.
         # Not really sure why/how this works. Thanks reddit!

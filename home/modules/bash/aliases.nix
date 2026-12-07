@@ -55,6 +55,7 @@
 
         grep = "grep --color=auto";
         nsp = "nix-shell -p";
+        ff = "fastfetch";
 
         # Who doesn't make typos?
         vmi = "vim";

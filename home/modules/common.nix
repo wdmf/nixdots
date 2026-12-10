@@ -18,6 +18,7 @@
         eza
         p7zip
         traceroute
+        kitty
 
         # Fonts
         nerd-fonts.jetbrains-mono

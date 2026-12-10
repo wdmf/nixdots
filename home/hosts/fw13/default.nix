@@ -14,6 +14,8 @@
         # Only applies hyprland config if enabled in host config
     ] ++ lib.optionals nixosConfig.programs.hyprland.enable [
         ../../modules/hyprland/hosts/fw13
+    ] ++ lib.optionals nixosConfig.programs.umbriel.enable [
+        ../../modules/umbriel
     ];
 
     home.username = "${username}";

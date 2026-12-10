@@ -1,11 +1,14 @@
-{ config, pkgs, username, ... }:
+{ inputs, config, pkgs, username, ... }:
 
 {
     imports =
         [
             ./hardware-configuration.nix
             ../../modules/common.nix
+            inputs.umbriel.nixosModules.default
         ];
+
+        programs.umbriel.enable = true;
 
         isLaptop = true;
 
@@ -13,7 +16,7 @@
 
         networking.hostName = "nixsauce";
 
-        programs.hyprland.enable = true;
+        programs.hyprland.enable = false;
 
         users.users."${username}" = {
             isNormalUser = true;

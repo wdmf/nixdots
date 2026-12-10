@@ -7,20 +7,22 @@
             url= "github:nix-community/home-manager";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        umbriel.url = "github:noctalia-dev/umbriel";
     };
 
-    outputs = { nixpkgs, home-manager, ... }:
+    outputs = { nixpkgs, home-manager, umbriel, ... }@inputs:
 
     let
         username = "wm";
     in
 
-        # Declaration for FW13
     {
+        # Declaration for FW13
         nixosConfigurations.nixsauce = nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
             specialArgs = {
                 inherit username;
+                inherit inputs;
             };
             modules = [
                 ./hosts/fw13
@@ -33,6 +35,7 @@
 
                         extraSpecialArgs = {
                             inherit username;
+                            inherit inputs;
                         };
 
                         # When home manager overwrites an existing

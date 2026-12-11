@@ -73,6 +73,12 @@
                     "${pkgs.swaybg}/bin/swaybg -i /home/${username}/wallpapers/default.jpg -m fill"
                 ];
             };
+            window_rule = [
+                {
+                    match.is_alone = true;
+                    default_maximize = true;
+                }
+            ];
         };
     };
 }

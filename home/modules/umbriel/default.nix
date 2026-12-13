@@ -11,12 +11,20 @@
                     action = "spawn alacritty";
                     repeat = false;
                 };
+                "Mod+Shift+Return" = {
+                    action = "spawn umbriel msg column-focus-last; umbriel msg spawn alacritty";
+                    repeat = false;
+                };
                 "Mod+Shift+C" = {
                     action = "window-close";
                     repeat = false;
                 };
                 "Mod+B" = {
                     action = "spawn firefox";
+                    repeat = false;
+                };
+                "Mod+Shift+B" = {
+                    action = "spawn umbriel msg column-focus-last; umbriel msg spawn firefox";
                     repeat = false;
                 };
                 "Mod+O" = {
@@ -28,6 +36,7 @@
                 "Mod+J" = "window-focus-or-workspace-down";
                 "Mod+K" = "window-focus-or-workspace-up";
                 "Mod+P" = "workspace-focus-last";
+                "Mod+S" = "window-toggle-maximize";
 
                 "Mod+Shift+H" = "column-move-left";
                 "Mod+Shift+L" = "column-move-right";
@@ -42,30 +51,26 @@
                 "Mod+WheelUp" = "layout-scroll-left";
                 "Mod+WheelDown" = "layout-scroll-right";
             };
-            input.keyboard = {
-                layout = "us";
-                numlock_toggle = true;
-                repeat_rate = 30;
-                repeat_delay = 300;
+            input = {
+                focus.follows_mouse = "off";
+                touchpad = {
+                    natural_scroll = true;
+                    accel_profile = "adaptive";
+                    scroll_factor = 0.40;
+                    sensitivity = 0.00;
+                    scroll_method = "two_finger";
+                };
+                keyboard = {
+                    layout = "us";
+                    numlock_toggle = true;
+                    repeat_rate = 30;
+                    repeat_delay = 300;
+                };
             };
-            input.focus = {
-                follows_mouse = "off";
-            };
-            input.touchpad = {
-                natural_scroll = true;
-                accel_profile = "adaptive";
-                scroll_factor = 0.40;
-                sensitivity = -0.05;
-                scroll_method = "two_finger";
-            };
-            output.eDP-1 = {
-                scale = 1.75;
-            };
-            input.cursor = {
-                size = 28;
-            };
+            output.eDP-1.scale = 1.75;
+            input.cursor.size = 28;
             layout.scrolling = {
-                default_extent_fraction = 0.5;
+                default_extent_fraction = 0.5; # default new column size
             };
             general = {
                 show_cheatsheet = false;

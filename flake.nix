@@ -18,7 +18,7 @@
 
     {
         # Declaration for FW13
-        nixosConfigurations.nixsauce = nixpkgs.lib.nixosSystem {
+        nixosConfigurations.fw13 = nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
             specialArgs = {
                 inherit username;
@@ -47,6 +47,37 @@
             ];
         };
         # Other config here:
+        # Declaration for nixsauce (desktop)
+        nixosConfigurations.nixsauce = nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            specialArgs = {
+                inherit username;
+                inherit inputs;
+            };
+            modules = [
+                ./hosts/nixsauce
+                home-manager.nixosModules.home-manager {
+                    home-manager = {
+                        useGlobalPkgs = true;
+                        useUserPackages = true;
+
+                        users.${username} = import ./home/hosts/nixsauce;
+
+                        extraSpecialArgs = {
+                            inherit username;
+                            inherit inputs;
+                        };
+
+                        # When home manager overwrites an existing
+                        # hard-written file, copy the old one into
+                        # fileName.bak
+                        backupFileExtension = "bak";
+                    };
+                }
+            ];
+        };
+        # Other config here:
+
     };
 
 }

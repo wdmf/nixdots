@@ -14,7 +14,7 @@
 
         boot.kernelPackages = pkgs.linuxPackages_latest;
 
-        networking.hostName = "nixsauce";
+        networking.hostName = "fw13";
 
         programs.hyprland.enable = false;
 

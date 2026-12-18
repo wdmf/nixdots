@@ -8,6 +8,7 @@
         ./bash
         ./cursor.nix
         ./readline.nix
+        ./fuzzel.nix
     ] ++ lib.optionals nixosConfig.isLaptop [
         ./laptopDefault
     ];

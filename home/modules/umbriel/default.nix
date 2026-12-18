@@ -1,7 +1,11 @@
-{ username, pkgs, inputs, ... }:
+{ lib, nixosConfig, username, pkgs, inputs, ... }:
 
 {
-    imports = [ inputs.umbriel.homeModules.default ];
+    imports = [
+        inputs.umbriel.homeModules.default
+    ] ++ lib.optionals nixosConfig.isLaptop [
+        ./laptop.nix
+    ];
 
     programs.umbriel = {
         enable = true;
@@ -43,9 +47,6 @@
                 "Mod+Shift+J" = "window-move-or-workspace-down";
                 "Mod+Shift+K" = "window-move-or-workspace-up";
 
-                "XF86MonBrightnessUp" = "spawn brightnessctl set 10%+";
-                "XF86MonBrightnessDown" = "spawn brightnessctl set 10%-";
-
                 "Mod+comma" = "layout-scroll-left";
                 "Mod+period" = "layout-scroll-right";
                 "Mod+WheelUp" = "layout-scroll-left";
@@ -53,6 +54,12 @@
             };
             input = {
                 focus.follows_mouse = "off";
+                keyboard = {
+                    layout = "us";
+                    numlock_toggle = true;
+                    repeat_rate = 30;
+                    repeat_delay = 300;
+                };
                 touchpad = {
                     natural_scroll = true;
                     accel_profile = "adaptive";
@@ -60,15 +67,15 @@
                     sensitivity = 0.00;
                     scroll_method = "two_finger";
                 };
-                keyboard = {
-                    layout = "us";
-                    numlock_toggle = true;
-                    repeat_rate = 30;
-                    repeat_delay = 300;
+                mouse = {
+                    sensitivity = -0.40;
+                    accel_profile = "adaptive";
+                    #scroll_button = "MouseMiddle";
+                    #scroll_button_lock = true;
                 };
+                middle_click_paste = false;
+                cursor.size = 28;
             };
-            output.eDP-1.scale = 1.75;
-            input.cursor.size = 28;
             layout.scrolling = {
                 default_extent_fraction = 0.5; # default new column size
             };
@@ -78,6 +85,9 @@
                     "${pkgs.swaybg}/bin/swaybg -i /home/${username}/wallpapers/default.jpg -m fill"
                 ];
             };
+            # global window rule to have a window take up
+            # the whole screen if it's alone, rather than
+            # just 1 column.
             window_rule = [
                 {
                     match.is_alone = true;

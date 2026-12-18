@@ -2,13 +2,12 @@
 
 {
     imports = [
-        ../../modules/common.nix
+        ../../modules/common
 
         #########################
         ### INSTALLED MODULES ###
         #########################
 
-        ../../modules/fastfetch.nix
 
         # Only applies umbriel config if enabled in host config
     ] ++ lib.optionals nixosConfig.programs.umbriel.enable [
@@ -16,6 +15,7 @@
     ];
 
     programs.discord.enable = true;
+    xdg.configFile."discord/settings.json".enable = false;
 
     home.username = "${username}";
     home.homeDirectory = "/home/${username}";

@@ -59,5 +59,7 @@
 
         # Who doesn't make typos?
         vmi = "vim";
+        gerp = "grep";
+        dc = "cd";
     };
 }

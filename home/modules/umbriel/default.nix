@@ -31,30 +31,35 @@
                     action = "spawn umbriel msg column-focus-last; umbriel msg spawn firefox";
                     repeat = false;
                 };
-                "Mod+O" = {
-                    action = "overview-toggle";
-                    repeat = false;
-                };
                 "Mod+Q" = {
                     action = "spawn fuzzel";
                     repeat = false;
                 };
+                "Mod+P" = {
+                    action = "workspace-focus-last"; # (p)revious
+                    repeat = false;
+                };
+                "Mod+W" = {
+                    action = "window-toggle-maximize"; # (w)idth
+                    repeat = false;
+                };
+
                 "Mod+H" = "window-focus-left";
                 "Mod+L" = "window-focus-right";
                 "Mod+J" = "window-focus-or-workspace-down";
                 "Mod+K" = "window-focus-or-workspace-up";
-                "Mod+P" = "workspace-focus-last";
-                "Mod+S" = "window-toggle-maximize";
+                "Mod+comma" = "output-focus-left";
+                "Mod+period" = "output-focus-right";
 
                 "Mod+Shift+H" = "column-move-left";
                 "Mod+Shift+L" = "column-move-right";
                 "Mod+Shift+J" = "window-move-or-workspace-down";
                 "Mod+Shift+K" = "window-move-or-workspace-up";
+                "Mod+Shift+comma" = "column-move-to-output-left";
+                "Mod+Shift+period" = "column-move-to-output-right";
 
-                "Mod+comma" = "layout-scroll-left";
-                "Mod+period" = "layout-scroll-right";
-                "Mod+WheelUp" = "layout-scroll-left";
-                "Mod+WheelDown" = "layout-scroll-right";
+                #"Mod+WheelUp" = "layout-scroll-left";
+                #"Mod+WheelDown" = "layout-scroll-right";
             };
             input = {
                 focus.follows_mouse = "off";
@@ -85,9 +90,9 @@
             };
             general = {
                 show_cheatsheet = false;
-                autostart = [
-                    "${pkgs.swaybg}/bin/swaybg -i /home/${username}/wallpapers/default.jpg -m fill"
-                ];
+                #autostart = [
+                #    "${pkgs.swaybg}/bin/swaybg -i /home/${username}/wallpapers/default.jpg -m fill"
+                #];
             };
             # global window rule to have a window take up
             # the whole screen if it's alone, rather than

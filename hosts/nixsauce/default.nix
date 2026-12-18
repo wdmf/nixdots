@@ -5,6 +5,7 @@
         [
             ./hardware-configuration.nix
             ../../modules/common.nix
+            ../../modules/steam.nix
             inputs.umbriel.nixosModules.default
         ];
 
@@ -15,8 +16,6 @@
         boot.kernelPackages = pkgs.linuxPackages_latest;
 
         networking.hostName = "nixsauce";
-
-        programs.hyprland.enable = false;
 
         users.users."${username}" = {
             isNormalUser = true;

@@ -8,9 +8,10 @@
         ./bash
         ./cursor.nix
         ./readline.nix
+        ./fastfetch.nix
         ./fuzzel.nix
     ] ++ lib.optionals nixosConfig.isLaptop [
-        ./laptopDefault
+        ./laptop.nix
     ];
 
     home.packages = with pkgs; [

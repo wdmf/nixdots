@@ -15,6 +15,8 @@
         ./wms/umbriel
     ];
 
+    programs.discord.enable = true;
+
     home.username = "${username}";
     home.homeDirectory = "/home/${username}";
     home.stateVersion = "27.05";

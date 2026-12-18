@@ -35,6 +35,10 @@
                     action = "overview-toggle";
                     repeat = false;
                 };
+                "Mod+Q" = {
+                    action = "spawn fuzzel";
+                    repeat = false;
+                };
                 "Mod+H" = "window-focus-left";
                 "Mod+L" = "window-focus-right";
                 "Mod+J" = "window-focus-or-workspace-down";

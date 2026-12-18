@@ -9,7 +9,8 @@
             inputs.umbriel.nixosModules.default
         ];
 
-        programs.umbriel.enable = true;
+        programs.umbriel.enable = false;
+        programs.hyprland.enable = true;
 
         isLaptop = false;
 
@@ -21,6 +22,11 @@
             isNormalUser = true;
             extraGroups = [ "networkmanager" "wheel" ];
         };
+
+        # NVIDIA bs
+        hardware.graphics.enable = true;
+        services.xserver.videoDrivers = [ "nvidia" ];
+        hardware.nvidia.open = true;
 
 # This value determines the NixOS release from which the default
 # settings for stateful data, like file locations and database versions

@@ -15,7 +15,7 @@
         ./common/workspaces.nix
         ./layouts
     ] ++ lib.optionals nixosConfig.isLaptop [
-        ./laptopDefault.nix
+        ./laptop.nix
     ];
 
     # As per home-manager wiki, this only enables home-manager config for hyprland

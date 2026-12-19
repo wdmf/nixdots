@@ -8,7 +8,8 @@
             inputs.umbriel.nixosModules.default
         ];
 
-        programs.umbriel.enable = true;
+        programs.hyprland.enable = true;
+        programs.umbriel.enable = false;
 
         isLaptop = true;
 
@@ -16,7 +17,6 @@
 
         networking.hostName = "fw13";
 
-        programs.hyprland.enable = false;
 
         users.users."${username}" = {
             isNormalUser = true;

@@ -5,7 +5,7 @@
             {
                 output = "DP-1";
                 mode = "2560x1440@165.08";
-                position = "0x690"; # logical primary
+                position = "0x630"; # logical primary
             }
             {
                 output = "HDMI-A-1";

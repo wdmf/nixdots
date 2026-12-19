@@ -4,15 +4,11 @@
     imports = [
         ../../modules/common
 
-        #########################
-        ### INSTALLED MODULES ###
-        #########################
-
         ../../modules/jdk/25.nix
 
-        # Only applies hyprland config if enabled in host config
+        # Only applies configs if enabled in host system config
     ] ++ lib.optionals nixosConfig.programs.hyprland.enable [
-        ../../modules/hyprland/hosts/fw13
+        ./wms/hyprland
     ] ++ lib.optionals nixosConfig.programs.umbriel.enable [
         ./wms/umbriel
     ];

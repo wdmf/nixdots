@@ -4,12 +4,7 @@
     imports = [
         ../../modules/common
 
-        #########################
-        ### INSTALLED MODULES ###
-        #########################
-
-
-        # Only applies umbriel config if enabled in host config
+        # Only applies configs if enbled in host system config
     ] ++ lib.optionals nixosConfig.programs.umbriel.enable [
         ./wms/umbriel
     ] ++ lib.optionals nixosConfig.programs.hyprland.enable [

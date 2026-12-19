@@ -7,12 +7,11 @@
 
 {
     imports = [
-        ./common/prettiness.nix
-        ./common/input.nix
-        ./common/binds.nix
-        ./common/wallpaper.nix
-        ./common/windowrules.nix
-        ./common/workspaces.nix
+        ./prettiness.nix
+        ./input.nix
+        ./binds
+        ./wallpaper.nix
+        ./windowrules.nix
         ./layouts
     ] ++ lib.optionals nixosConfig.isLaptop [
         ./laptop.nix
@@ -31,6 +30,9 @@
         # Disable splashtext & default wallpapers
         settings.config.misc.disable_hyprland_logo = true;
         settings.config.misc.disable_splash_rendering = true;
+
+        settings.config.ecosystem.no_donation_nag = true;
+        settings.config.ecosystem.no_update_news = true;
     };
 
     home.packages = with pkgs; [hyprpaper];

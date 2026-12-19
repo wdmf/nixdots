@@ -20,10 +20,11 @@
             repeat_delay = 300;
         };
 
-        general = {
-            # Prevents focus from wrapping when at edge of display
-            no_focus_fallback = true;
-        };
+        # Prevents focus from wrapping when at edge of display
+        general.no_focus_fallback = true;
+
+        # Prevents standard movement from going between displays
+        binds.window_direction_monitor_fallback = false;
 
         misc = {
             middle_click_paste = false;

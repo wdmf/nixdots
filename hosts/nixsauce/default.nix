@@ -23,9 +23,11 @@
             extraGroups = [ "networkmanager" "wheel" ];
         };
 
-        # NVIDIA bs
+        # NVIDIA config
         hardware.graphics.enable = true;
+        # Proprietary NVIDIA kernel module
         services.xserver.videoDrivers = [ "nvidia" ];
+        # Use open source driver
         hardware.nvidia.open = true;
 
 # This value determines the NixOS release from which the default

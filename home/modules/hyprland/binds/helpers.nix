@@ -1,0 +1,121 @@
+{ lib }:
+
+rec {
+    toLua = lib.generators.toLua { multiline = false; };
+
+    dsp = name: args:
+    lib.generators.mkLuaInline
+    "hl.dsp.${name}(${lib.concatMapStringsSep ", " toLua args})";
+
+    # Lua function for next/prev numbered workspace.
+    # Hyprland doesn't natively support ignoring named workspaces.
+    cycleWorkspace = step: lib.generators.mkLuaInline ''
+        function()
+            local monitor = hl.get_active_monitor()
+            local current = hl.get_active_workspace()
+            local ids = {}
+
+            if not monitor or not current then return end
+
+            for _, ws in ipairs(hl.get_workspaces()) do
+                if ws.id and ws.id > 0 and ws.monitor and ws.monitor.id == monitor.id then
+                    table.insert(ids, ws.id)
+                end
+            end
+
+            if #ids == 0 then return end
+
+            table.sort(ids)
+
+            local target
+
+            if ${toString step} > 0 then
+                target = ids[1]
+            else
+                target = ids[#ids]
+            end
+
+            for i, id in ipairs(ids) do
+                if id == current.id then
+                    target = ids[i + ${toString step}]
+                    break
+                end
+            end
+
+            if target then
+                hl.dispatch(hl.dsp.focus({ workspace = tostring(target) }))
+            end
+        end
+    '';
+
+    mkBind = keys: action: {
+        _args = [ keys ] ++ (
+            if builtins.isList action
+            then action
+            else [ action ]
+            );
+        };
+    mkBinds = lib.mapAttrsToList mkBind;
+
+    # Checks whether "+nomove" tag is set in windowrule,
+    # if yes, move functions created with this won't be able
+    # to move the matching windows.
+    guardedMove = moveFunc: lib.generators.mkLuaInline ''
+        function()
+            local window = hl.get_active_window()
+
+            if not window then return end
+
+            for _, tag in ipairs(window.tags) do
+                if tag == "nomove" or tag == "nomove*" then
+                    return
+                end
+            end
+
+            ${moveFunc}
+        end
+    '';
+    moveToWorkspace = id: guardedMove ''
+        hl.dispatch(hl.dsp.window.move({
+            workspace = ${toLua (toString id)}
+        }))
+    '';
+    # Logic required in order to check if there is
+    # a monitor to move to. Otherwise errors.
+    moveToMonitor = mon: guardedMove ''
+        local target = hl.get_monitor(${toLua mon})
+
+        if not target then return end
+
+        hl.dispatch(hl.dsp.window.move({
+            monitor = target.name
+        }))
+    '';
+
+    # Bind shorthand
+    exec = cmd: dsp "exec_cmd" [ cmd ];
+    kill = dsp "window.close" [];
+    float = dsp "window.float" [];
+    focusDirection = dir: dsp "focus" [ { direction = dir; } ];
+    swapDirection = dir: dsp "window.swap" [ { direction = dir; } ];
+    focusWorkspace = id: dsp "focus" [ { workspace = toString id; } ];
+    focusMonitor = mon: dsp "focus" [ { monitor = mon; } ];
+
+    toggleSpecialWorkspace = name: dsp "workspace.toggle_special" [ name ];
+    workspaceNext = cycleWorkspace 1;
+    workspacePrev = cycleWorkspace (-1);
+    focusMonLeft = focusMonitor "l";
+    focusMonRight = focusMonitor "r";
+    moveToMonLeft = moveToMonitor "l";
+    moveToMonRight = moveToMonitor "r";
+    toggleSpecialOnMonitor = name: mon: lib.generators.mkLuaInline ''
+        function()
+            if not hl.get_monitor(${toLua mon}) then return end
+
+            hl.dispatch(hl.dsp.focus({ monitor = ${toLua mon} }))
+            hl.dispatch(hl.dsp.workspace.toggle_special(${toLua name}))
+        end
+    '';
+}
+
+

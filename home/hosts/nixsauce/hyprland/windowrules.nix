@@ -11,5 +11,18 @@
             workspace = "special:discord silent";
             tag = "+nomove";
         }
+        {
+            name = "steam";
+            match.class = "^steam$";
+            workspace = "steam silent";
+            float = true;
+            tag = "+nomove";
+        }
+        {
+            name = "steamFloat";
+            match.class = "^steam$";
+            match.title = "^Steam$";
+            tile = true;
+        }
     ];
 }

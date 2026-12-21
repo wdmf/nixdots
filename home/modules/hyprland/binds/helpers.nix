@@ -140,6 +140,21 @@ rec {
     moveToMonLeft = moveToMonitor "l";
     moveToMonRight = moveToMonitor "r";
 
+    # Mouse
+    mouseDrag = [ (dsp "window.drag" []) { mouse = true; } ];
+    mouseResize = [ # Script required to only allow floating windows.
+        (lib.generators.mkLuaInline ''
+            function()
+                local window = hl.get_active_window()
+
+                if not window or not window.floating then return end
+
+                hl.dispatch(hl.dsp.window.resize())
+            end
+        '')
+        { mouse = true; }
+    ];
+
     # Special workspaces
     toggleSpecialWorkspace = name: dsp "workspace.toggle_special" [ name ];
     toggleSpecialOnMonitor = name: mon: lib.generators.mkLuaInline ''

@@ -37,5 +37,10 @@ in
             "${mod} + SHIFT + 4" = moveToWorkspace "4";
             "${mod} + SHIFT + COMMA" = moveToMonLeft;
             "${mod} + SHIFT + PERIOD" = moveToMonRight;
+
+            # Mouse
+            "${mod} + mouse:272" = mouseDrag;
+            "${mod} + mouse:273" = mouseResize;
+
         };
     }

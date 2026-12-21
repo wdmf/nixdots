@@ -7,7 +7,7 @@ let
 in
 {
     _module.args = { inherit monitors; };
-    displays.primary = monitors.main;
+    hyprland.mainMonitor = monitors.main;
     wayland.windowManager.hyprland.settings = {
         monitor = [
             {

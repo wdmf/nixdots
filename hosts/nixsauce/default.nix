@@ -1,4 +1,4 @@
-{ inputs, config, pkgs, username, ... }:
+{ config, pkgs, username, ... }:
 
 {
     imports =
@@ -6,10 +6,8 @@
             ./hardware-configuration.nix
             ../../modules/common.nix
             ../../modules/steam.nix
-            inputs.umbriel.nixosModules.default
         ];
 
-        programs.umbriel.enable = false;
         programs.hyprland.enable = true;
 
         isLaptop = false;

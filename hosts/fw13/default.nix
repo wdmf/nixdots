@@ -1,15 +1,13 @@
-{ inputs, config, pkgs, username, ... }:
+{ config, pkgs, username, ... }:
 
 {
     imports =
         [
             ./hardware-configuration.nix
             ../../modules/common.nix
-            inputs.umbriel.nixosModules.default
         ];
 
         programs.hyprland.enable = true;
-        programs.umbriel.enable = false;
 
         isLaptop = true;
 

@@ -7,10 +7,9 @@
             url= "github:nix-community/home-manager";
             inputs.nixpkgs.follows = "nixpkgs";
         };
-        umbriel.url = "github:noctalia-dev/umbriel";
     };
 
-    outputs = { nixpkgs, home-manager, umbriel, ... }@inputs:
+    outputs = { nixpkgs, home-manager, ... }@inputs:
 
     let
         username = "wm";

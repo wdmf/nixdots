@@ -1,15 +1,11 @@
 { lib, ... }:
 let
-    inherit (import ./helpers.nix { inherit lib; })
-    mkBinds exec kill float focusWorkspace moveToWorkspace
-    focusDirection swapDirection toggleSpecialWorkspace
-    workspaceNext workspacePrev toggleSpecialOnMonitor
-    focusMonRight focusMonLeft moveToMonRight moveToMonLeft;
+    helpers = import ./helpers.nix { inherit lib; };
 
     mod = "SUPER";
 in
     {
-        wayland.windowManager.hyprland.settings.bind = mkBinds {
+        wayland.windowManager.hyprland.settings.bind = with helpers; mkBinds {
             "${mod} + RETURN" = exec "alacritty";
             "${mod} + B" = exec "firefox";
             "${mod} + Q" = exec "fuzzel";

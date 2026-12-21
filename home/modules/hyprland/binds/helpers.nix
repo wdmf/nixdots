@@ -121,7 +121,7 @@ rec {
     focusMonLeft = focusMonitor "l";
     focusMonRight = focusMonitor "r";
 
-    # Move window
+    # Move windows
     swapDirection = dir: dsp "window.swap" [ { direction = dir; } ];
     moveToWorkspaceNext = moveRelativeWorkspace 1;
     moveToWorkspacePrev = moveRelativeWorkspace (-1);

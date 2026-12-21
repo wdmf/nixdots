@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 {
     imports = [
@@ -7,6 +7,12 @@
     ];
 
     config = {
+        # Use latest stable kernel in tracked nixpkgs.
+        boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
+
+        # Default WM
+        programs.hyprland.enable = lib.mkDefault true;
+
         networking.networkmanager.enable = true;
         time.timeZone = "America/Toronto";
         nixpkgs.config.allowUnfree = true;

@@ -1,18 +1,20 @@
 { lib, monitors, ... }:
 
 let
-    execOnStart = cmd: {
-        _args = [
-            "hyprland.start"
-            (lib.generators.mkLuaInline
-                "function() hl.exec_cmd(${lib.generators.toLua {} cmd}) end")
-        ];
-    };
+    toLua = lib.generators.toLua { multiline = false; };
+    exec = cmd: "hl.exec_cmd(${toLua cmd})";
 in
     {
-        wayland.windowManager.hyprland.settings.on = map execOnStart [
-            ''hyprctl eval 'hl.get_monitor("${monitors.right}"):set_special_workspace("discord")';
-              sleep 5 && discord''
-            ''hyprctl dispatch 'hl.dsp.focus({ monitor = "${monitors.main}" })' ''
+        # Raw Lua code goes here
+        hyprland.autostart = [''
+            local mon = hl.get_monitor(${toLua monitors.right})
+
+            if mon then
+                mon:set_special_workspace("discord")
+            end
+        ''] ++ map exec [
+            # Commands to execute
+            "sleep 5 && discord"
+            "sleep 5 && steam"
         ];
     }

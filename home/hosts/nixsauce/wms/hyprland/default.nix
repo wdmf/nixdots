@@ -12,5 +12,6 @@
         ./displays.nix
         ./workspaces.nix
         ./windowrules.nix
+        ./autostart.nix
     ];
 }

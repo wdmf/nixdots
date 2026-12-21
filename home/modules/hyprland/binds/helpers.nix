@@ -116,6 +116,41 @@ rec {
             hl.dispatch(hl.dsp.workspace.toggle_special(${toLua name}))
         end
     '';
+    focusSpecialOnMonitor = name: mon: lib.generators.mkLuaInline ''
+        function()
+            local target = hl.get_monitor(${toLua mon})
+
+            if not target then return end
+
+            local ws = target.active_special_workspace
+
+            if not ws or ws.name ~= ${toLua "special:${name}"} then
+                target:set_special_workspace(${toLua name})
+            end
+
+            hl.dispatch(hl.dsp.focus({ monitor = target.name }))
+
+            -- Explicitly focuses last window on workspace
+            -- proper keyboard focus.
+            ws = target.active_special_workspace
+
+            if ws and ws.last_window then
+                hl.dispatch(hl.dsp.focus({ window = ws.last_window }))
+            end
+        end
+    '';
+    minimizeSpecialWorkspace = name: lib.generators.mkLuaInline ''
+        function()
+            for _, mon in ipairs(hl.get_monitors()) do
+                local ws = mon.active_special_workspace
+
+                if ws and ws.name == ${toLua "special:${name}"} then
+                    mon:set_special_workspace(nil)
+                    return
+                end
+            end
+        end
+    '';
 }
 
 

@@ -13,13 +13,13 @@ in
 
             "${mod} + H" = focusDirection "left";
             "${mod} + L" = focusDirection "right";
-            "${mod} + J" = workspaceNext;
-            "${mod} + K" = workspacePrev;
+            "${mod} + J" = focusWorkspaceNext;
+            "${mod} + K" = focusWorkspacePrev;
 
             "${mod} + SHIFT + H" = swapDirection "left";
-            "${mod} + SHIFT + J" = swapDirection "down";
-            "${mod} + SHIFT + K" = swapDirection "up";
             "${mod} + SHIFT + L" = swapDirection "right";
+            "${mod} + SHIFT + J" = moveToWorkspaceNext;
+            "${mod} + SHIFT + K" = moveToWorkspacePrev;
 
             "${mod} + 1" = focusWorkspace "1";
             "${mod} + 2" = focusWorkspace "2";

@@ -7,7 +7,7 @@
         right = "HDMI-A-1";
     };
     imports = [
-        ../../../../modules/hyprland
+        ../../../modules/hyprland
         ./binds.nix
         ./displays.nix
         ./workspaces.nix

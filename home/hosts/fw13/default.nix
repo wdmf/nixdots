@@ -8,7 +8,7 @@
 
         # Only applies configs if enabled in host system config
     ] ++ lib.optionals nixosConfig.programs.hyprland.enable [
-        ./wms/hyprland
+        ./hyprland
     ];
 
     home.username = "${username}";

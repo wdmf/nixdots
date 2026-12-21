@@ -4,7 +4,7 @@
         main = "eDP-1";
     };
     imports = [
-        ../../../../modules/hyprland
+        ../../../modules/hyprland
         ./input.nix
         ./displays.nix
     ];

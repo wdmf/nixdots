@@ -15,6 +15,7 @@ rec {
         local ids = {}
 
         if not monitor or not current then return end
+        if not current.id or current.id <= 0 then return end
 
         for _, ws in ipairs(hl.get_workspaces()) do
             if ws.id and ws.id > 0 and ws.monitor and ws.monitor.id == monitor.id then
@@ -27,12 +28,6 @@ rec {
         table.sort(ids)
 
         local target
-
-        if ${toString step} > 0 then
-            target = ids[1]
-        else
-            target = ids[#ids]
-        end
 
         for i, id in ipairs(ids) do
             if id == current.id then
@@ -120,6 +115,23 @@ rec {
     focusWorkspacePrev = cycleWorkspace (-1);
     focusMonLeft = focusMonitor "l";
     focusMonRight = focusMonitor "r";
+    focusMainland = lib.generators.mkLuaInline ''
+        function()
+            local currentMon = hl.get_active_monitor()
+
+            if not currentMon then return end
+
+            local ws = currentMon.active_workspace
+
+            if ws and ws.id and ws.id > 0 then return end
+
+            local id = mainlandHistory and mainlandHistory[currentMon.name]
+
+            if id then
+                hl.dispatch(hl.dsp.focus({ workspace = tostring(id) }))
+            end
+        end
+    '';
 
     # Move windows
     swapDirection = dir: dsp "window.swap" [ { direction = dir; } ];

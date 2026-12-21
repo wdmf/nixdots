@@ -24,6 +24,7 @@ in
             "${mod} + 4" = focusWorkspace "4";
             "${mod} + COMMA" = focusMonLeft;
             "${mod} + PERIOD" = focusMonRight;
+            "${mod} + M" = focusMainland;
 
             # Move windows
             "${mod} + SHIFT + H" = swapDirection "left";

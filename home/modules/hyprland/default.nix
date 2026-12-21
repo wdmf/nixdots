@@ -13,6 +13,7 @@
         ./wallpaper.nix
         ./windowrules.nix
         ./layouts
+        ./workspaces.nix
     ] ++ lib.optionals nixosConfig.isLaptop [
         ./laptop.nix
     ];

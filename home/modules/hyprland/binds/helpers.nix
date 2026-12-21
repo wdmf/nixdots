@@ -43,6 +43,41 @@ rec {
         end
     '';
 
+    # Helper function to perform action based on monitor orientation.
+    # Useful for dynamically changing keybinds for scrolling layout.
+    # Decides whether to process a window action or a workspace action
+    # based on the given input and orientation of the display.
+    # This is because horizonal monitors scroll horizontally, and
+    # vertical ones, vertically, with workspaces moving top-down or
+    # left-to-right, respectively.
+    byOrientation = dir: windowAction: workspaceAction:
+        # This first line just makes sure that we're only passing these values.
+        assert builtins.elem dir [ "l" "r" "u" "d" ];
+        lib.generators.mkLuaInline ''
+            function()
+                local mon = hl.get_active_monitor()
+
+                if not mon then return end
+
+                local width = mon.width
+                local height = mon.height
+
+                if mon.transform % 2 == 1 then
+                    width, height = height, width
+                end
+
+                local portrait = height > width
+                local vertical = ${toLua (builtins.elem dir [ "u" "d" ])}
+
+                if portrait == vertical then
+                    hl.dispatch(${toLua (windowAction dir)})
+                else
+                    local action = ${toLua workspaceAction}
+                    action()
+                end
+            end
+        '';
+
     mkBind = keys: action: {
         _args = [ keys ] ++ (
             if builtins.isList action
@@ -115,6 +150,10 @@ rec {
     focusWorkspacePrev = cycleWorkspace (-1);
     focusMonLeft = focusMonitor "l";
     focusMonRight = focusMonitor "r";
+    focusLeft = byOrientation "l" focusDirection focusWorkspacePrev;
+    focusRight = byOrientation "r" focusDirection focusWorkspaceNext;
+    focusUp = byOrientation "u" focusDirection focusWorkspacePrev;
+    focusDown = byOrientation "d" focusDirection focusWorkspaceNext;
     focusMainland = lib.generators.mkLuaInline ''
         function()
             local currentMon = hl.get_active_monitor()
@@ -139,6 +178,10 @@ rec {
     moveToWorkspacePrev = moveRelativeWorkspace (-1);
     moveToMonLeft = moveToMonitor "l";
     moveToMonRight = moveToMonitor "r";
+    moveLeft = byOrientation "l" swapDirection moveToWorkspacePrev;
+    moveRight = byOrientation "r" swapDirection moveToWorkspaceNext;
+    moveUp = byOrientation "u" swapDirection moveToWorkspacePrev;
+    moveDown = byOrientation "d" swapDirection moveToWorkspaceNext;
 
     # Mouse
     mouseDrag = [ (dsp "window.drag" []) { mouse = true; } ];

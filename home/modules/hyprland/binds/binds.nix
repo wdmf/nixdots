@@ -14,10 +14,10 @@ in
             "${mod} + SHIFT + C" = kill;
 
             # Focus
-            "${mod} + H" = focusDirection "left";
-            "${mod} + L" = focusDirection "right";
-            "${mod} + J" = focusWorkspaceNext;
-            "${mod} + K" = focusWorkspacePrev;
+            "${mod} + H" = focusLeft;
+            "${mod} + L" = focusRight;
+            "${mod} + J" = focusDown;
+            "${mod} + K" = focusUp;
             "${mod} + 1" = focusWorkspace "1";
             "${mod} + 2" = focusWorkspace "2";
             "${mod} + 3" = focusWorkspace "3";
@@ -27,10 +27,10 @@ in
             "${mod} + M" = focusMainland;
 
             # Move windows
-            "${mod} + SHIFT + H" = swapDirection "left";
-            "${mod} + SHIFT + L" = swapDirection "right";
-            "${mod} + SHIFT + J" = moveToWorkspaceNext;
-            "${mod} + SHIFT + K" = moveToWorkspacePrev;
+            "${mod} + SHIFT + H" = moveLeft;
+            "${mod} + SHIFT + L" = moveRight;
+            "${mod} + SHIFT + J" = moveDown;
+            "${mod} + SHIFT + K" = moveUp;
             "${mod} + SHIFT + 1" = moveToWorkspace "1";
             "${mod} + SHIFT + 2" = moveToWorkspace "2";
             "${mod} + SHIFT + 3" = moveToWorkspace "3";

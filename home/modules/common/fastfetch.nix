@@ -12,11 +12,7 @@ in
 
         settings = {
             logo = {
-                source = "windows";
-                padding = {
-                    top = 2;
-                    left = 3;
-                };
+                source = "none";
             };
             display = {
                 separator = " ➜ ";
@@ -63,25 +59,22 @@ in
                     type = "cpu";
                 }
                 {
-                    type = "physicalMemory";
-                }
-                {
                     type = "poweradapter";
                 }
                 {
                     type = "custom";
-                    format = "{#bold_blue}┏━NETWORKING{#}";
+                    format = "{#bold_${magenta}}┏━{#}{#bold_${lavender}}NETWORKING{#}";
                 }
                 {
                     type = "localip";
-                    key = "┣━IPv4";
+                    key = "{#bold_${magenta}}┣━{#}{#bold_${green}}IPv4{#}";
                     format = "{ipv4}";
                 }
                 {
                     type = "localip";
                     showIpv4 = false;
                     showIpv6 = true;
-                    key = "┣━IPv6";
+                    key = "{#bold_${magenta}}┣━{#}{#bold_${green}}IPv6{#}";
                     format = "{ipv6}";
                 }
                 {
@@ -89,12 +82,12 @@ in
                     showIpv4 = true;
                     showIpv6 = true;
                     showMac = true;
-                    key = "{#bold_${magenta}}┣╾ {#}{#bold_${green}}MAC{#} ";
+                    key = "{#bold_${magenta}}┣━━{#}{#bold_${green}}MAC{#}";
                     format = "{mac}";
                 }
                 {
                     type = "wifi";
-                    key = "┗━WiFi";
+                    key = "{#bold_${magenta}}┗━{#}{#bold_${green}}WiFi{#}";
                     format = "{?ssid}Connected: \"{ssid}\" over {protocol} using {security}{?}{/ssid}Disconnected{/}";
                 }
             ];

@@ -20,6 +20,8 @@
             repeat_delay = 300;
         };
 
+        cursor.no_warps = true;
+
         # Prevents focus from wrapping when at edge of display
         general.no_focus_fallback = true;
 

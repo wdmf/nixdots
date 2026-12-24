@@ -7,6 +7,15 @@
                 column_width = 0.5;
                 wrap_focus = false;
                 wrap_swapcol = false;
+
+                # Required for "toggling" half/full-width with a bind.
+                explicit_column_widths = "0.5,1.0";
+                # This setting apparently doesn't yet exist in this version of hyprland.
+                # I feel like it might remove the need for most of the code in my
+                # scrollToggleMaximize bind helper.
+                # Check this out again when hyprland updates, I guess.
+                # Kinda silly that it's documented, but not implemented in the main build.
+                #focus_fit_method = 2;
             };
         };
 

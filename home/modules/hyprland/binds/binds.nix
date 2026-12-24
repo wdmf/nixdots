@@ -13,6 +13,8 @@ in
             "${mod} + Q" = exec "fuzzel";
             "${mod} + SHIFT + C" = kill;
 
+            "${mod} + M" = scrollToggleMaximize;
+
             # Focus
             "${mod} + H" = focusLeft;
             "${mod} + L" = focusRight;

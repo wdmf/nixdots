@@ -142,6 +142,36 @@ rec {
     kill = dsp "window.close" [];
     float = dsp "window.float" [];
 
+    # Really weird workaround for column maximization,
+    # as tape clamping is not available in this release.
+    scrollToggleMaximize = lib.generators.mkLuaInline ''
+        function()
+            local ws = hl.get_active_workspace()
+            local win = hl.get_active_window()
+
+            if not win or ws.tiled_layout ~= "scrolling" then return end
+            local hasLeftWin = false
+            local hasRightWin = false
+
+            for _, w in ipairs(hl.get_workspace_windows(ws)) do
+                if not w.floating then
+                    if w.at.x < win.at.x then
+                        hasLeftWin = true
+                    elseif w.at.x > win.at.x then
+                        hasRightWin = true
+                    end
+                end
+            end
+
+            hl.dispatch(hl.dsp.layout("colresize -conf"))
+
+            if hasLeftWin and not hasRightWin then
+                hl.dispatch(hl.dsp.layout("focus l"))
+                hl.dispatch(hl.dsp.focus({ window = win}))
+            end
+        end
+    '';
+
     # Focus
     focusDirection = dir: dsp "focus" [ { direction = dir; } ];
     focusWorkspace = id: dsp "focus" [ { workspace = toString id; } ];

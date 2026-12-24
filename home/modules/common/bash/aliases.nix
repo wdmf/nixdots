@@ -1,4 +1,4 @@
-{ ... }: {
+{ osConfig, ... }: {
     programs.bash.shellAliases = {
         # The following section is a little much, but I'm keeping
         # it in both for reference, and to show (myself, I guess?)
@@ -54,8 +54,13 @@
         sudo = "sudo ";
 
         grep = "grep --color=auto";
-        nsp = "nix-shell -p";
         ff = "fastfetch";
+
+        # Nix
+        nsp = "nix-shell -p";
+        nrs = "nixos-rebuild switch --flake .#${osConfig.networking.hostName}";
+        nrt = "nixos-rebuild test --flake .#${osConfig.networking.hostName}";
+        nrb = "nixos-rebuild boot --flake .#${osConfig.networking.hostName}";
 
         # Who doesn't make typos?
         vmi = "vim";

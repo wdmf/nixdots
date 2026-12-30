@@ -15,30 +15,19 @@ in
                 source = "none";
             };
             display = {
-                separator = " ➜ ";
+                separator = "➜ ";
                 color = {
                     separator = "bold_${magenta}";
                     output = "${lavender}";
                 };
+                size.ndigits = 1;
             };
             modules = [
-                {
-                    type = "battery";
-                }
-                {
-                    type = "disk";
-                }
-                {
-                    type = "memory";
-                }
                 {
                     type = "wm";
                 }
                 {
                     type = "cursor";
-                }
-                {
-                    type = "display";
                 }
                 {
                     type = "shell";
@@ -56,10 +45,31 @@ in
                     type = "os";
                 }
                 {
-                    type = "cpu";
+                    type = "custom";
+                    format = "{#bold_${magenta}}┏━{#}{#bold_underline_${lavender}}HARDWARE{#}";
                 }
                 {
-                    type = "poweradapter";
+                    type = "battery";
+                    key = "{#bold_${magenta}}┣━{#}{#bold_${green}}Batt {#}";
+                }
+                {
+                    type = "disk";
+                    folders = "/";
+                    key = "{#bold_${magenta}}┣━{#}{#bold_${green}}Root {#}";
+                    format = "{size-used~0,-4}/{size-total} ({size-percentage})";
+                }
+                {
+                    type = "memory";
+                    key = "{#bold_${magenta}}┣━{#}{#bold_${green}}Mem  {#}";
+                    format = "{used~0,-4}/{total} ({percentage})";
+                }
+                {
+                    type = "display";
+                    key = "{#bold_${magenta}}┣━{#}{#bold_${green}}Disp.{#}";
+                }
+                {
+                    type = "cpu";
+                    key = "{#bold_${magenta}}┗━{#}{#bold_${green}}CPU  {#}";
                 }
                 {
                     type = "custom";
@@ -67,14 +77,14 @@ in
                 }
                 {
                     type = "localip";
-                    key = "{#bold_${magenta}}┣━{#}{#bold_${green}}IPv4{#}";
+                    key = "{#bold_${magenta}}┣━{#}{#bold_${green}}IPv4 {#}";
                     format = "{ipv4}";
                 }
                 {
                     type = "localip";
                     showIpv4 = false;
                     showIpv6 = true;
-                    key = "{#bold_${magenta}}┣━{#}{#bold_${green}}IPv6{#}";
+                    key = "{#bold_${magenta}}┣━{#}{#bold_${green}}IPv6 {#}";
                     format = "{ipv6}";
                 }
                 {
@@ -82,12 +92,12 @@ in
                     showIpv4 = true;
                     showIpv6 = true;
                     showMac = true;
-                    key = "{#bold_${magenta}}┣━━{#}{#bold_${green}}MAC{#}";
+                    key = "{#bold_${magenta}}┣━{#}{#bold_${green}}MAC  {#}";
                     format = "{mac}";
                 }
                 {
                     type = "wifi";
-                    key = "{#bold_${magenta}}┗━{#}{#bold_${green}}WiFi{#}";
+                    key = "{#bold_${magenta}}┗━{#}{#bold_${green}}WiFi {#}";
                     format = "{?ssid}Connected: \"{ssid}\" over {protocol} using {security}{?}{/ssid}Disconnected{/}";
                 }
             ];

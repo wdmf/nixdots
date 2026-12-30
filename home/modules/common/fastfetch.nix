@@ -63,7 +63,7 @@ in
                 }
                 {
                     type = "custom";
-                    format = "{#bold_${magenta}}┏━{#}{#bold_${lavender}}NETWORKING{#}";
+                    format = "{#bold_${magenta}}┏━{#}{#bold_underline_${lavender}}NETWORKING{#}";
                 }
                 {
                     type = "localip";

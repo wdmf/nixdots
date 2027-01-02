@@ -42,6 +42,88 @@ rec {
             end
         '';
 
+    # Helper function for focusing ends of scroll tape
+    scrollFocusEdge = edge:
+        # Ensure that only either of these 2 values are passed.
+        assert builtins.elem edge [ "start" "end" ];
+        lib.generators.mkLuaInline ''
+            function()
+                local mon = hl.get_active_monitor()
+
+                if not mon then return end
+
+                local ws = mon.active_special_workspace or mon.active_workspace
+
+                if not ws or ws.tiled_layout ~= "scrolling" then return end
+
+                local width = mon.width
+                local height = mon.height
+
+                if mon.transform % 2 == 1 then
+                    width, height = height, width
+                end
+
+                local axis = height > width and "y" or "x"
+                local target
+
+                for _, win in ipairs(hl.get_workspace_windows(ws)) do
+                    if not win.floating then
+                        if not target or win.at[axis] ${if edge == "start" then "<" else ">"} target.at[axis] then
+                            target = win
+                        end
+                    end
+                end
+
+                if target then
+                    hl.dispatch(hl.dsp.focus({ window = target }))
+                end
+            end
+        '';
+
+    # Helper function for moving focused window to ends of scroll tape
+    scrollMoveEdge = edge:
+        assert builtins.elem edge [ "start" "end" ];
+        guardedMove ''
+            local mon = hl.get_active_monitor()
+            local ws = window.workspace
+
+            if not mon or not ws or window.floating
+                or ws.tiled_layout ~= "scrolling" then return end
+
+            local width = mon.width
+            local height = mon.height
+
+            if mon.transform % 2 == 1 then
+                width, height = height, width
+            end
+
+            local axis = height > width and "y" or "x"
+            local targets = {}
+
+            for _, win in ipairs(hl.get_workspace_windows(ws)) do
+                if not win.floating and
+                    win.at[axis] ${if edge == "start" then "<" else ">"} window.at[axis] then
+
+                    table.insert(targets, win)
+                end
+            end
+
+            table.sort(targets, function(a, b)
+                return a.at[axis] ${if edge == "start" then ">" else "<"} b.at[axis]
+            end)
+
+            for _, target in ipairs(targets) do
+                hl.dispatch(hl.dsp.window.swap({
+                    window = window,
+                    target = target
+                }))
+            end
+
+            if #targets > 0 then
+                hl.dispatch(hl.dsp.focus({ window = window }))
+            end
+        '';
+
     mkBind = keys: action: {
         _args = [ keys ] ++ (
             if builtins.isList action
@@ -173,6 +255,8 @@ rec {
     focusRight = byOrientation "r" focusDirection focusWorkspaceNext;
     focusUp = byOrientation "u" focusDirection focusWorkspacePrev;
     focusDown = byOrientation "d" focusDirection focusWorkspaceNext;
+    focusScrollStart = scrollFocusEdge "start";
+    focusScrollEnd = scrollFocusEdge "end";
 
     # Move windows
     swapDirection = dir: dsp "window.swap" [ { direction = dir; } ];
@@ -182,6 +266,8 @@ rec {
     moveRight = byOrientation "r" swapDirection moveToWorkspaceNext;
     moveUp = byOrientation "u" swapDirection moveToWorkspacePrev;
     moveDown = byOrientation "d" swapDirection moveToWorkspaceNext;
+    moveScrollStart = scrollMoveEdge "start";
+    moveScrollEnd = scrollMoveEdge "end";
 
     # Mouse
     mouseDrag = [ (dsp "window.drag" []) { mouse = true; } ];

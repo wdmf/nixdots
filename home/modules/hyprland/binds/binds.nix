@@ -19,16 +19,20 @@ in
             "${mod} + L" = focusRight;
             "${mod} + J" = focusDown;
             "${mod} + K" = focusUp;
-            "${mod} + COMMA" = focusMonLeft;
-            "${mod} + PERIOD" = focusMonRight;
+            "${mod} + BRACKETLEFT" = focusMonLeft;
+            "${mod} + BRACKETRIGHT" = focusMonRight;
+            "${mod} + A" = focusScrollStart;
+            "${mod} + E" = focusScrollEnd;
 
             # Move windows
             "${mod} + SHIFT + H" = moveLeft;
             "${mod} + SHIFT + L" = moveRight;
             "${mod} + SHIFT + J" = moveDown;
             "${mod} + SHIFT + K" = moveUp;
-            "${mod} + SHIFT + COMMA" = moveToMonLeft;
-            "${mod} + SHIFT + PERIOD" = moveToMonRight;
+            "${mod} + SHIFT + BRACKETLEFT" = moveToMonLeft;
+            "${mod} + SHIFT + BRACKETRIGHT" = moveToMonRight;
+            "${mod} + SHIFT + A" = moveScrollStart;
+            "${mod} + SHIFT + E" = moveScrollEnd;
 
             # Mainland
             "${mod} + GRAVE" = focusMainland;
@@ -41,6 +45,5 @@ in
             # Mouse
             "${mod} + mouse:272" = mouseDrag;
             "${mod} + mouse:273" = mouseResize;
-
         };
     }

@@ -7,42 +7,6 @@ rec {
     lib.generators.mkLuaInline
     "hl.dsp.${name}(${lib.concatMapStringsSep ", " toLua args})";
 
-    # Lua function for next/prev numbered workspace.
-    # Hyprland doesn't natively support ignoring named workspaces.
-    relativeWorkspace = step: dispatcher: ''
-        local monitor = hl.get_active_monitor()
-        local current = hl.get_active_workspace()
-        local ids = {}
-
-        if not monitor or not current then return end
-        if not current.id or current.id <= 0 then return end
-
-        for _, ws in ipairs(hl.get_workspaces()) do
-            if ws.id and ws.id > 0 and ws.monitor and ws.monitor.id == monitor.id then
-                table.insert(ids, ws.id)
-            end
-        end
-
-        if #ids == 0 then return end
-
-        table.sort(ids)
-
-        local target
-
-        for i, id in ipairs(ids) do
-            if id == current.id then
-                target = ids[i + ${toString step}]
-                break
-            end
-        end
-
-        if target then
-            hl.dispatch(hl.dsp.${dispatcher}({
-                workspace = tostring(target)
-            }))
-        end
-    '';
-
     # Helper function to perform action based on monitor orientation.
     # Useful for dynamically changing keybinds for scrolling layout.
     # Decides whether to process a window action or a workspace action
@@ -125,12 +89,13 @@ rec {
         }))
     '';
 
-    moveRelativeWorkspace = step:
-        guardedMove (relativeWorkspace step "window.move");
-    cycleWorkspace = step: lib.generators.mkLuaInline ''
-        function()
-            ${relativeWorkspace step "focus"}
-        end
+    # Used for calling back to global mainland table in mainland.nix.
+    mainlandAction = name: args: lib.generators.mkLuaInline
+        "function() mainland.${name}(${lib.concatMapStringsSep ", " toLua args}) end";
+
+    # Helper for moving a window within a mainland.
+    mainlandMove = step: guardedMove ''
+        mainland.moveWindow(${toLua step}, window)
     '';
 
     ######################
@@ -145,67 +110,72 @@ rec {
     # Really weird workaround for column maximization,
     # as tape clamping is not available in this release.
     scrollToggleMaximize = lib.generators.mkLuaInline ''
-        function()
-            local ws = hl.get_active_workspace()
-            local win = hl.get_active_window()
+    function()
+        local mon = hl.get_active_monitor()
+        local ws = hl.get_active_workspace()
+        local win = hl.get_active_window()
 
-            if not win or ws.tiled_layout ~= "scrolling" then return end
-            local hasLeftWin = false
-            local hasRightWin = false
+        if not mon or not ws or not win or win.floating
+            or ws.tiled_layout ~= "scrolling" then return end
 
-            for _, w in ipairs(hl.get_workspace_windows(ws)) do
-                if not w.floating then
-                    if w.at.x < win.at.x then
-                        hasLeftWin = true
-                    elseif w.at.x > win.at.x then
-                        hasRightWin = true
-                    end
+        local width = mon.width
+        local height = mon.height
+
+        if mon.transform % 2 == 1 then
+            width, height = height, width
+        end
+
+        local portrait = height > width
+        local axis = portrait and "y" or "x"
+        local prevDir = portrait and "u" or "l"
+
+        local hasPrevWin = false
+        local hasNextWin = false
+
+        for _, w in ipairs(hl.get_workspace_windows(ws)) do
+            if not w.floating then
+                if w.at[axis] < win.at[axis] then
+                    hasPrevWin = true
+                elseif w.at[axis] > win.at[axis] then
+                    hasNextWin = true
                 end
             end
-
-            hl.dispatch(hl.dsp.layout("colresize -conf"))
-
-            if hasLeftWin and not hasRightWin then
-                hl.dispatch(hl.dsp.layout("focus l"))
-                hl.dispatch(hl.dsp.focus({ window = win}))
-            end
         end
-    '';
+
+        hl.dispatch(hl.dsp.layout("colresize -conf"))
+
+        if hasPrevWin and not hasNextWin then
+            hl.dispatch(hl.dsp.layout("focus " .. prevDir))
+            hl.dispatch(hl.dsp.focus({ window = win }))
+        end
+    end
+'';
+
+    # Mainland actions
+    focusMainland = mainlandAction "focus" [];
+    focusHome = mainlandAction "focusHome" [];
+    focusWorkspaceNext = mainlandAction "cycle" [ 1 ];
+    focusWorkspacePrev = mainlandAction "cycle" [ (-1) ];
+    insertWorkspaceAfter = mainlandAction "insert" [ 1 ];
+    insertWorkspaceBefore = mainlandAction "insert" [ (-1) ];
+    swapWorkspaceNext = mainlandAction "swap" [ 1 ];
+    swapWorkspacePrev = mainlandAction "swap" [ (-1) ];
+    moveToWorkspaceNext = mainlandMove 1;
+    moveToWorkspacePrev = mainlandMove (-1);
 
     # Focus
     focusDirection = dir: dsp "focus" [ { direction = dir; } ];
     focusWorkspace = id: dsp "focus" [ { workspace = toString id; } ];
     focusMonitor = mon: dsp "focus" [ { monitor = mon; } ];
-    focusWorkspaceNext = cycleWorkspace 1;
-    focusWorkspacePrev = cycleWorkspace (-1);
     focusMonLeft = focusMonitor "l";
     focusMonRight = focusMonitor "r";
     focusLeft = byOrientation "l" focusDirection focusWorkspacePrev;
     focusRight = byOrientation "r" focusDirection focusWorkspaceNext;
     focusUp = byOrientation "u" focusDirection focusWorkspacePrev;
     focusDown = byOrientation "d" focusDirection focusWorkspaceNext;
-    focusMainland = lib.generators.mkLuaInline ''
-        function()
-            local currentMon = hl.get_active_monitor()
-
-            if not currentMon then return end
-
-            local ws = currentMon.active_workspace
-
-            if ws and ws.id and ws.id > 0 then return end
-
-            local id = mainlandHistory and mainlandHistory[currentMon.name]
-
-            if id then
-                hl.dispatch(hl.dsp.focus({ workspace = tostring(id) }))
-            end
-        end
-    '';
 
     # Move windows
     swapDirection = dir: dsp "window.swap" [ { direction = dir; } ];
-    moveToWorkspaceNext = moveRelativeWorkspace 1;
-    moveToWorkspacePrev = moveRelativeWorkspace (-1);
     moveToMonLeft = moveToMonitor "l";
     moveToMonRight = moveToMonitor "r";
     moveLeft = byOrientation "l" swapDirection moveToWorkspacePrev;
@@ -274,5 +244,3 @@ rec {
         end
     '';
 }
-
-

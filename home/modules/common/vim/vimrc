@@ -36,7 +36,7 @@ set scrolloff=7
 " Self-explanatory
 set noswapfile
 set number
-set norelativenumber
+set relativenumber
 syntax on
 
 " =======================

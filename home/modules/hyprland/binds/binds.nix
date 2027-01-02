@@ -12,7 +12,6 @@ in
             "${mod} + B" = exec "firefox";
             "${mod} + Q" = exec "fuzzel";
             "${mod} + SHIFT + C" = kill;
-
             "${mod} + M" = scrollToggleMaximize;
 
             # Focus
@@ -22,7 +21,6 @@ in
             "${mod} + K" = focusUp;
             "${mod} + COMMA" = focusMonLeft;
             "${mod} + PERIOD" = focusMonRight;
-            "${mod} + GRAVE" = focusMainland;
 
             # Move windows
             "${mod} + SHIFT + H" = moveLeft;
@@ -31,6 +29,14 @@ in
             "${mod} + SHIFT + K" = moveUp;
             "${mod} + SHIFT + COMMA" = moveToMonLeft;
             "${mod} + SHIFT + PERIOD" = moveToMonRight;
+
+            # Mainland
+            "${mod} + GRAVE" = focusMainland;
+            "${mod} + BACKSLASH" = focusHome;
+            "${mod} + N" = swapWorkspaceNext;
+            "${mod} + P" = swapWorkspacePrev;
+            "${mod} SHIFT + N" = insertWorkspaceAfter;
+            "${mod} SHIFT + P" = insertWorkspaceBefore;
 
             # Mouse
             "${mod} + mouse:272" = mouseDrag;

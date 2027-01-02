@@ -14,6 +14,7 @@
         ./windowrules.nix
         ./layouts
         ./workspaces.nix
+        ./mainland.nix
         ./autostart.nix
         ./displays.nix
     ] ++ lib.optionals nixosConfig.isLaptop [

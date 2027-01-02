@@ -7,8 +7,8 @@ let
 in
     {
         wayland.windowManager.hyprland.settings.bind = with helpers; mkBinds {
-            "${mod} + BACKSLASH" = focusSpecialOnMonitor "discord" monitors.right;
-            "${mod} + SHIFT + BACKSLASH" = minimizeSpecialWorkspace "discord";
+            "${mod} + D" = focusSpecialOnMonitor "discord" monitors.right;
+            "${mod} + SHIFT + D" = minimizeSpecialWorkspace "discord";
             "${mod} + G" = toggleSpecialOnMonitor "games" monitors.main;
             "${mod} + S" = focusWorkspace "steam";
         };

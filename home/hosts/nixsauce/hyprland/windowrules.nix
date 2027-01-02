@@ -19,9 +19,10 @@
             tag = "+nomove";
         }
         {
-            name = "steamFloat";
+            name = "steamTile";
             match.class = "^steam$";
             match.title = "^Steam$";
+            scrolling_width = 1.0; # Maximized by default, regardless of neighbors
             tile = true;
         }
     ];

@@ -98,29 +98,21 @@ rec {
             end
 
             local axis = height > width and "y" or "x"
-            local targets = {}
+
+            local swaps = 0
 
             for _, win in ipairs(hl.get_workspace_windows(ws)) do
                 if not win.floating and
                     win.at[axis] ${if edge == "start" then "<" else ">"} window.at[axis] then
 
-                    table.insert(targets, win)
+                    swaps = swaps + 1
                 end
             end
 
-            table.sort(targets, function(a, b)
-                return a.at[axis] ${if edge == "start" then ">" else "<"} b.at[axis]
-            end)
-
-            for _, target in ipairs(targets) do
-                hl.dispatch(hl.dsp.window.swap({
-                    window = window,
-                    target = target
-                }))
-            end
-
-            if #targets > 0 then
-                hl.dispatch(hl.dsp.focus({ window = window }))
+            for _ = 1, swaps do
+                hl.dispatch(hl.dsp.layout(
+                    "swapcol ${if edge == "start" then "l" else "r"}"
+                ))
             end
         '';
 
@@ -259,13 +251,21 @@ rec {
     focusScrollEnd = scrollFocusEdge "end";
 
     # Move windows
-    swapDirection = dir: dsp "window.swap" [ { direction = dir; } ];
+    swapDirection = dir: dsp "layout" [
+        "swapcol ${if builtins.elem dir [ "l" "u" ] then "l" else "r"}"
+    ];
+    # Respects "+nomove" window tag
+    swapDirectionGuarded = dir: guardedMove ''
+        hl.dispatch(hl.dsp.layout(
+            "swapcol ${if builtins.elem dir [ "l" "u" ] then "l" else "r"}"
+        ))
+    '';
     moveToMonLeft = moveToMonitor "l";
     moveToMonRight = moveToMonitor "r";
-    moveLeft = byOrientation "l" swapDirection moveToWorkspacePrev;
-    moveRight = byOrientation "r" swapDirection moveToWorkspaceNext;
-    moveUp = byOrientation "u" swapDirection moveToWorkspacePrev;
-    moveDown = byOrientation "d" swapDirection moveToWorkspaceNext;
+    moveLeft = byOrientation "l" swapDirectionGuarded moveToWorkspacePrev;
+    moveRight = byOrientation "r" swapDirectionGuarded moveToWorkspaceNext;
+    moveUp = byOrientation "u" swapDirectionGuarded moveToWorkspacePrev;
+    moveDown = byOrientation "d" swapDirectionGuarded moveToWorkspaceNext;
     moveScrollStart = scrollMoveEdge "start";
     moveScrollEnd = scrollMoveEdge "end";
 

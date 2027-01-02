@@ -387,7 +387,7 @@ in
             end
 
             -- Insert an empty workspace before/after the current one
-            function mainland.insert(step)
+            function mainland.insert(step, focusNew)
                 local mon, ids, i = currentPosition()
 
                 if not i then return end
@@ -410,7 +410,11 @@ in
                 end
 
                 hl.exec_scheduled_prop_refresh_immediately()
-                mon:set_workspace(tostring(ids[position]))
+
+                if focusNew ~= false then
+                    mon:set_workspace(tostring(ids[position]))
+                end
+
                 schedule()
             end
 
@@ -435,15 +439,25 @@ in
             function mainland.moveWindow(step, window)
                 local _, ids, i = currentPosition()
 
-                if not i or not ids[i + step] then return end
+                if not i then return end
 
                 if not window or not window.workspace
                     or window.workspace.id ~= ids[i] then
                     return
                 end
 
+                local target = ids[i + step]
+
+                if not target and step < 0 and i == 1 then
+                    target = ids[1]
+                    mainland.insert(-1, false)
+                end
+
+                if not target then return end
+
                 hl.dispatch(hl.dsp.window.move({
-                    workspace = tostring(ids[i + step]),
+                    window = window,
+                    workspace = tostring(target),
                     follow = true
                 }))
 

@@ -30,6 +30,7 @@
 
         misc = {
             middle_click_paste = false;
+            mouse_move_focuses_monitor = false;
         };
     };
 }

@@ -35,8 +35,8 @@ in
             "${mod} + BACKSLASH" = focusHome;
             "${mod} + N" = swapWorkspaceNext;
             "${mod} + P" = swapWorkspacePrev;
-            "${mod} SHIFT + N" = insertWorkspaceAfter;
-            "${mod} SHIFT + P" = insertWorkspaceBefore;
+            "${mod} + SHIFT + N" = insertWorkspaceAfter;
+            "${mod} + SHIFT + P" = insertWorkspaceBefore;
 
             # Mouse
             "${mod} + mouse:272" = mouseDrag;

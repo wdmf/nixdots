@@ -13,7 +13,6 @@
         ./wallpaper.nix
         ./windowrules.nix
         ./layouts
-        ./workspaces.nix
         ./mainland.nix
         ./autostart.nix
         ./displays.nix

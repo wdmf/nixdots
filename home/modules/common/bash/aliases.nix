@@ -61,6 +61,8 @@
         nrs = "nixos-rebuild switch --flake .#${osConfig.networking.hostName}";
         nrt = "nixos-rebuild test --flake .#${osConfig.networking.hostName}";
         nrb = "nixos-rebuild boot --flake .#${osConfig.networking.hostName}";
+        nso = "nix-store --optimise";
+        ncd = "nix-collect-garbage -d";
 
         # Who doesn't make typos?
         vmi = "vim";
